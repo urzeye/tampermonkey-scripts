@@ -167,6 +167,16 @@ Excel 深色阅读路径。
 
 ---
 
+## 开发 / 重构
+
+脚本正从单文件巨石迁向 **Rollup 多模块源码 + dist 单文件发布**。计划、模块协议与任务表：
+
+- [docs/refactor/](./docs/refactor/) — 总计划 / 协议 / 目录 / 回归 / `tasks.csv`
+
+当前用户安装仍使用仓库内（或 Greasy Fork）发布的 `.user.js`；重构落地后以 `dist/linuxdo-moyu.user.js` 为准（见计划 Phase 0）。
+
+---
+
 ## 致谢
 
 - [NGA-BBS-Script](https://github.com/kisshang1993/NGA-BBS-Script) — 摸鱼思路与 Excel 主题素材

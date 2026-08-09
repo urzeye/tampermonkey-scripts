@@ -1,4 +1,6 @@
-# 预览图
+# linuxdo-moyu 文档
+
+## 预览图
 
 | 文件 | 说明 |
 | --- | --- |
@@ -7,3 +9,18 @@
 | `preview-topic.png` | 帖子详情 |
 | `preview-topic-dark.png` | 帖子详情 · 深色 |
 | `preview-settings.png` | 设置面板 |
+
+## 重构计划（开发中）
+
+模块化 / Rollup / CSS 拆分的计划与任务跟踪见：
+
+**[refactor/](./refactor/)**
+
+| 文档 | 说明 |
+| --- | --- |
+| [refactor/README.md](./refactor/README.md) | 索引与已拍板决策 |
+| [refactor/PLAN.md](./refactor/PLAN.md) | 总计划与阶段出口 |
+| [refactor/MODULE_PROTOCOL.md](./refactor/MODULE_PROTOCOL.md) | 模块契约与插件口子 |
+| [refactor/DIRECTORY.md](./refactor/DIRECTORY.md) | 目录树与构建 |
+| [refactor/REGRESSION.md](./refactor/REGRESSION.md) | 回归清单 |
+| [refactor/tasks.csv](./refactor/tasks.csv) | 任务拆分（一 task 一 commit） |
