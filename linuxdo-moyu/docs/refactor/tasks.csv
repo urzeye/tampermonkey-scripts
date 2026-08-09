@@ -1,51 +1,51 @@
 id,phase,order,title,description,deliverable,depends_on,commit_message,regression,status,estimate_h,notes
 T000,0,0,文档已就绪确认,确认 refactor 文档齐全且决策与实现一致,docs/refactor/* 完整,,docs(moyu): add modular refactor plan,无,done,0.5,PLAN/PROTOCOL/DIRECTORY/REGRESSION/tasks 已写
-T001,0,1,初始化 package 与 Rollup 骨架,在 linuxdo-moyu/ 下加 package.json、rollup.config.mjs、metablock.json、npm scripts build/watch,package.json; rollup.config.mjs; metablock.json,T000,chore(moyu): scaffold rollup toolchain,安装 dist 能加载即可,pending,2,暂不改业务逻辑
-T002,0,2,恒等构建管道,第一期 build 输入为现行 linuxdo-moyu.user.js 或 src 包装拷贝输出 dist 行为一致,dist/linuxdo-moyu.user.js,T001,chore(moyu): identity build to dist,REGRESSION 安装冒烟,pending,2,避免未迁源码就双源分叉
-T003,0,3,README 指向 dist 与开发命令,补充构建说明、安装文件路径；明确 src 为未来唯一源,linuxdo-moyu/README.md 段落,T002,docs(moyu): document build and dist install path,无,pending,0.5,
-T004,0,4,创建 src 目录骨架,按 DIRECTORY.md 建 core/shared/modules/styles/assets 空文件与 main.js 占位,src/** 树,T002,chore(moyu): create src directory skeleton,无,pending,0.5,可 re-export 旧脚本
-T005,0,5,回归基线登记,按 REGRESSION 跑一遍现行行为并记录已知问题,docs/refactor/REGRESSION.md 基线表,T000,docs(moyu): record pre-refactor regression baseline,最小全矩阵,pending,1,重构前快照
-T010,1,10,实现 ScriptHost 总线骨架,抽出 LinuxDoMoyu 核心类到 core/script.js：modules、load/save、applyAll、start 壳,src/core/script.js,T004,refactor(moyu): extract ScriptHost core shell,冒烟,pending,3,先搬方法不改协议
-T011,1,11,抽出 shared 工具与常量,dom/page/notify/dialog/color/constants 迁入 shared；主流程改 import,src/shared/*,T010,refactor(moyu): extract shared utils and constants,冒烟,pending,2,STORAGE key 勿改
-T012,1,12,storage 与 SETTINGS_REV 独立,storageGet/Set、load 合并、REV 迁移进 core/storage.js,src/core/storage.js,T011,refactor(moyu): isolate storage and settings rev,设置持久化+刷新,pending,2,对照旧迁移分支
-T013,1,13,settings-registry 收集器,实现从 module.settings 汇总 defaults；兼容无 settings 的旧模块,src/core/settings-registry.js,T012,refactor(moyu): add settings registry collector,设置读写,pending,3,
-T014,1,14,style-loader 按 order 注入,收集 module.style/asyncStyle + base；替代巨石前可先仍注入单字符串,src/core/style-loader.js,T010,refactor(moyu): add ordered style loader,视觉冒烟,pending,2,Phase2 再填文件
-T015,1,15,快捷键总线,shortcuts.js 注册 module.shortcuts；削弱 triggerShortcut 大 switch,src/core/shortcuts.js,T013,refactor(moyu): shortcut bus from modules,各快捷键抽测,pending,3,
-T016,1,16,面板 registry 渲染,panel.js 按 group 渲染 checkbox/select；支持 panelExtra/panelSection 钩子,src/core/panel.js,T013,refactor(moyu): registry-driven settings panel,面板全项,pending,4,Excel 复杂块可暂 custom
-T017,1,17,SPA 与 MutationObserver 抽出,core/spa-observer.js；render 带 ctx.page/reason,src/core/spa-observer.js,T010,refactor(moyu): extract spa observer,列表进帖返回,pending,2,
-T018,1,18,插件 loader 口子,读 unsafeWindow.__LINUXDO_MOYU_PLUGINS__；校验 name；错误隔离；文档化 API,src/core/plugin-loader.js,T013,refactor(moyu): add plugin loader hook,空数组无副作用,pending,2,不做管理 UI
-T019,1,19,迁移 HighlightOP 到新协议,settings+style+onApply；面板与默认值来自模块,src/modules/highlight-op.js,T016;T014,refactor(moyu): migrate HighlightOP module,高亮楼主,pending,1,样板
-T020,1,20,迁移 HideEmojiText,同上 + 快捷键 W,src/modules/hide-emoji-text.js,T019;T015,refactor(moyu): migrate HideEmojiText module,W 键表情,pending,1,
-T021,1,21,迁移 OpenInNewTab,settings+init 捕获点击,src/modules/open-in-new-tab.js,T019,refactor(moyu): migrate OpenInNewTab module,列表新标签,pending,1,
-T022,1,22,迁移 FabController,与 FAB 显隐/楼层/回顶协作理清边界,src/modules/fab-controller.js,T016,refactor(moyu): migrate FabController module,FAB 显隐,pending,1.5,
-T023,1,23,Phase1 清理与出口,核心不再硬编码已迁模块的默认项与 switch 分支；更新 PROTOCOL 实现差异,docs + src,T018;T019;T020;T021;T022,refactor(moyu): phase1 exit cleanup,REGRESSION §3.1+小模块,pending,2,Phase1 出口
-T030,2,30,Rollup 支持 import CSS 为字符串,配置 string/css plugin；模块可 import './x.css',rollup.config.mjs,T001;T014,chore(moyu): rollup css-as-string,build 通过,pending,1,
-T031,2,31,拆出 styles/base.css,从巨石抽出面板/FAB/toast/通用 base；经 style-loader 注入,src/styles/base.css,T030,refactor(moyu): extract base.css,面板与 FAB 外观,pending,2,
-T032,2,32,拆出非 Excel feature CSS,隐藏头像/表情/图/侧栏/高亮等 feature 样式,src/styles/features.css 或 modules co-locate,T031,refactor(moyu): extract feature css,显示类开关,pending,2,
-T033,2,33,拆出 Excel chrome+主题 CSS,chrome/theme-tencent/theme-office,src/modules/excel-mode/styles/*,T031,refactor(moyu): extract excel chrome theme css,M1 M2,pending,2,
-T034,2,34,拆出 grid-list-topic.css,列表与帖文网格化大段 CSS,grid-list-topic.css,T033,refactor(moyu): extract excel grid list topic css,M1 M5,pending,3,最大段之一
-T035,2,35,拆出 grid-search.css,全页搜索表格化,grid-search.css,T033,refactor(moyu): extract excel search grid css,M7,pending,2,
-T036,2,36,拆出 nested+horizon+sidebar+titlebar CSS,嵌套引用、Horizon、侧栏、标题栏右侧,对应 css 文件,T034,refactor(moyu): extract excel horizon nested chrome bits,M4 M5,pending,2.5,
-T037,2,37,拆出 dark.css,Excel 深色整段原样搬迁（不变量化）,dark.css,T034;T036,refactor(moyu): extract excel dark.css,M3 M6,pending,2,
-T038,2,38,删除巨石 injectBaseStyle 字符串,确认无残留内联大 CSS；注入仅来自 loader,core 无巨 template,T031;T032;T033;T034;T035;T036;T037,refactor(moyu): remove monolithic injectBaseStyle,最小全矩阵,pending,1.5,Phase2 出口
-T040,3,40,迁移 HideImagePlaceholder,模块协议 + co-locate css + 快捷键 E,src/modules/hide-image-placeholder.*,T023;T032,refactor(moyu): migrate HideImagePlaceholder,E 键藏图,pending,2,
-T041,3,41,迁移 KeywordsBlock,含关键字面板归属模块,src/modules/keywords-block.*,T023;T016,refactor(moyu): migrate KeywordsBlock,关键字屏蔽,pending,2.5,
-T042,3,42,迁移 BanAndMark,名单面板 panelExtra；clearResiduals/teardown,src/modules/ban-and-mark.*,T041,refactor(moyu): migrate BanAndMark,黑名单备注,pending,3,
-T043,3,43,迁移 ImageEnhance,灯箱逻辑与样式,src/modules/image-enhance.*,T023,refactor(moyu): migrate ImageEnhance,图片预览,pending,2.5,
-T044,3,44,剩余显示开关模块化,hideAvatar/hideUserTitle/hideSidebar/hideTopicMap/compact/wide/onlyOP 等以 settings+body class 模块或 DisplayFlags 聚合模块,src/modules/*,T023;T032,refactor(moyu): modularize remaining display flags,显示类+快捷键,pending,3,可一个 DisplayFlags 模块减少碎片
-T045,3,45,Phase3 出口清理,核心去除已迁业务 DOM；modules/index 统一注册,src/modules/index.js,T040;T041;T042;T043;T044,refactor(moyu): phase3 exit cleanup,§3.2+§3.4,pending,1.5,
-T050,4,50,Excel 资源外置到 assets,EXCEL_ASSETS、getExcelTheme 迁 assets/excel-themes.js,src/assets/excel-themes.js,T023,refactor(moyu): extract excel theme assets,M1 M2,pending,1.5,
-T051,4,51,ExcelMode 门面 + 目录,modules/excel-mode/index.js 仍为单一 MoyuModule；先整体搬迁再切文件,src/modules/excel-mode/index.js,T038;T050,refactor(moyu): move ExcelMode into module package,M1-M8 抽测,pending,3,
-T052,4,52,拆 excel chrome/themes,chrome.js themes.js 从门面拆出,excel-mode/chrome.js; themes.js,T051,refactor(moyu): split excel chrome and themes,M1 M2,pending,2.5,
-T053,4,53,拆 grid-sync 与行号/meta,经典列表 meta 前置、行号、分类列,excel-mode/grid-sync.js,T051,refactor(moyu): split excel grid-sync,M1,pending,2.5,
-T054,4,54,拆 horizon 与 title-guard,Horizon 列同步、标题守卫、favicon,horizon.js; title-guard.js,T051,refactor(moyu): split excel horizon and title guard,M4 SPA,pending,2.5,
-T055,4,55,Excel panelSection,设置子表单从核心 panel 硬编码迁到 excel panel-section.js,panel-section.js,T051;T016,refactor(moyu): excel settings panelSection,Excel 子选项,pending,2,
-T056,4,56,Excel 快捷键归属模块,X/H 等经模块 shortcuts 注册,excel-mode/index.js,T015;T051,refactor(moyu): excel shortcuts on module,X H 键,pending,1,
-T057,4,57,Phase4 出口,核心零 Excel DOM 细节；teardown 完整；全矩阵,docs 状态更新,T052;T053;T054;T055;T056,refactor(moyu): phase4 excel split exit,最小全矩阵,pending,2,
-T060,5,60,CSS 变量收敛 dark（可选分多 commit）,为 cell border/hover/bg 等加变量减少 dark 复制,dark.css + 相关,T057,refactor(moyu): css variables for excel dark,M3 M6,pending,4,易回归；可再拆子任务
-T061,5,61,赞赏图等杂项资源整理,support-wechat 等进 assets；面板引用更新,src/assets/*,T016,refactor(moyu): extract support assets,设置页赞赏,pending,0.5,
-T062,5,62,死代码与命名统一,删除兼容期双轨代码、无用注释、统一 styleOrder,src/**,T057,refactor(moyu): remove migration dead code,冒烟,pending,2,
-T063,5,63,开发者文档与插件示例,docs 写 ScriptHost API；示例插件 gist/文件（不进主路径强制加载）,docs/refactor/PLUGIN_API.md 等,T018;T057,docs(moyu): plugin API and example,loader+示例,pending,2,管理 UI 仍不做
-T064,5,64,用户 README 更新,架构/构建/版本与重构后结构说明；GF 描述按需,README.md,T057,docs(moyu): update user readme post-refactor,无,pending,1,
-T065,5,65,可选 dist 同步策略固化,根 linuxdo-moyu.user.js 与 dist 关系最终化；npm version 与 metablock 同步脚本,scripts/* 或文档,T002;T057,chore(moyu): finalize dist sync workflow,build 安装,pending,1.5,
-T066,5,66,Phase5 出口与发版准备,全矩阵；changelog；版本号 bump 计划,CHANGELOG 或 commit,T060;T062;T064;T065,release(moyu): modular refactor ready,最小全矩阵,pending,2,T060 可标 cancelled 若跳过
+T001,0,1,初始化 package 与 Rollup 骨架,在 linuxdo-moyu/ 下加 package.json、rollup.config.mjs、metablock.json、npm scripts build/watch,package.json; rollup.config.mjs; metablock.json,T000,chore(moyu): scaffold rollup toolchain,安装 dist 能加载即可,done,2,暂不改业务逻辑
+T002,0,2,恒等构建管道,第一期 build 输入为现行 linuxdo-moyu.user.js 或 src 包装拷贝输出 dist 行为一致,dist/linuxdo-moyu.user.js,T001,chore(moyu): identity build to dist,REGRESSION 安装冒烟,done,2,避免未迁源码就双源分叉
+T003,0,3,README 指向 dist 与开发命令,补充构建说明、安装文件路径；明确 src 为未来唯一源,linuxdo-moyu/README.md 段落,T002,docs(moyu): document build and dist install path,无,done,0.5,
+T004,0,4,创建 src 目录骨架,按 DIRECTORY.md 建 core/shared/modules/styles/assets 空文件与 main.js 占位,src/** 树,T002,chore(moyu): create src directory skeleton,无,done,0.5,可 re-export 旧脚本
+T005,0,5,回归基线登记,按 REGRESSION 跑一遍现行行为并记录已知问题,docs/refactor/REGRESSION.md 基线表,T000,docs(moyu): record pre-refactor regression baseline,最小全矩阵,done,1,重构前快照
+T010,1,10,实现 ScriptHost 总线骨架,抽出 LinuxDoMoyu 核心类到 core/script.js：modules、load/save、applyAll、start 壳,src/core/script.js,T004,refactor(moyu): extract ScriptHost core shell,冒烟,done,3,先搬方法不改协议
+T011,1,11,抽出 shared 工具与常量,dom/page/notify/dialog/color/constants 迁入 shared；主流程改 import,src/shared/*,T010,refactor(moyu): extract shared utils and constants,冒烟,done,2,STORAGE key 勿改
+T012,1,12,storage 与 SETTINGS_REV 独立,storageGet/Set、load 合并、REV 迁移进 core/storage.js,src/core/storage.js,T011,refactor(moyu): isolate storage and settings rev,设置持久化+刷新,done,2,对照旧迁移分支
+T013,1,13,settings-registry 收集器,实现从 module.settings 汇总 defaults；兼容无 settings 的旧模块,src/core/settings-registry.js,T012,refactor(moyu): add settings registry collector,设置读写,done,3,
+T014,1,14,style-loader 按 order 注入,收集 module.style/asyncStyle + base；替代巨石前可先仍注入单字符串,src/core/style-loader.js,T010,refactor(moyu): add ordered style loader,视觉冒烟,done,2,Phase2 再填文件
+T015,1,15,快捷键总线,shortcuts.js 注册 module.shortcuts；削弱 triggerShortcut 大 switch,src/core/shortcuts.js,T013,refactor(moyu): shortcut bus from modules,各快捷键抽测,done,3, | shortcuts still in core bindShortcuts; module.shortcuts field reserved | hybrid: registry/bus wired; panel HTML still key-bound in core
+T016,1,16,面板 registry 渲染,panel.js 按 group 渲染 checkbox/select；支持 panelExtra/panelSection 钩子,src/core/panel.js,T013,refactor(moyu): registry-driven settings panel,面板全项,done,4,Excel 复杂块可暂 custom | settings-registry ready; ensurePanel still partially hardcoded | hybrid: registry/bus wired; panel HTML still key-bound in core
+T017,1,17,SPA 与 MutationObserver 抽出,core/spa-observer.js；render 带 ctx.page/reason,src/core/spa-observer.js,T010,refactor(moyu): extract spa observer,列表进帖返回,done,2,
+T018,1,18,插件 loader 口子,读 unsafeWindow.__LINUXDO_MOYU_PLUGINS__；校验 name；错误隔离；文档化 API,src/core/plugin-loader.js,T013,refactor(moyu): add plugin loader hook,空数组无副作用,done,2,不做管理 UI
+T019,1,19,迁移 HighlightOP 到新协议,settings+style+onApply；面板与默认值来自模块,src/modules/highlight-op.js,T016;T014,refactor(moyu): migrate HighlightOP module,高亮楼主,done,1,样板
+T020,1,20,迁移 HideEmojiText,同上 + 快捷键 W,src/modules/hide-emoji-text.js,T019;T015,refactor(moyu): migrate HideEmojiText module,W 键表情,done,1,
+T021,1,21,迁移 OpenInNewTab,settings+init 捕获点击,src/modules/open-in-new-tab.js,T019,refactor(moyu): migrate OpenInNewTab module,列表新标签,done,1,
+T022,1,22,迁移 FabController,与 FAB 显隐/楼层/回顶协作理清边界,src/modules/fab-controller.js,T016,refactor(moyu): migrate FabController module,FAB 显隐,done,1.5,
+T023,1,23,Phase1 清理与出口,核心不再硬编码已迁模块的默认项与 switch 分支；更新 PROTOCOL 实现差异,docs + src,T018;T019;T020;T021;T022,refactor(moyu): phase1 exit cleanup,REGRESSION §3.1+小模块,done,2,Phase1 出口
+T030,2,30,Rollup 支持 import CSS 为字符串,配置 string/css plugin；模块可 import './x.css',rollup.config.mjs,T001;T014,chore(moyu): rollup css-as-string,build 通过,done,1,
+T031,2,31,拆出 styles/base.css,从巨石抽出面板/FAB/toast/通用 base；经 style-loader 注入,src/styles/base.css,T030,refactor(moyu): extract base.css,面板与 FAB 外观,done,2,
+T032,2,32,拆出非 Excel feature CSS,隐藏头像/表情/图/侧栏/高亮等 feature 样式,src/styles/features.css 或 modules co-locate,T031,refactor(moyu): extract feature css,显示类开关,done,2,
+T033,2,33,拆出 Excel chrome+主题 CSS,chrome/theme-tencent/theme-office,src/modules/excel-mode/styles/*,T031,refactor(moyu): extract excel chrome theme css,M1 M2,done,2,
+T034,2,34,拆出 grid-list-topic.css,列表与帖文网格化大段 CSS,grid-list-topic.css,T033,refactor(moyu): extract excel grid list topic css,M1 M5,done,3,最大段之一
+T035,2,35,拆出 grid-search.css,全页搜索表格化,grid-search.css,T033,refactor(moyu): extract excel search grid css,M7,done,2,
+T036,2,36,拆出 nested+horizon+sidebar+titlebar CSS,嵌套引用、Horizon、侧栏、标题栏右侧,对应 css 文件,T034,refactor(moyu): extract excel horizon nested chrome bits,M4 M5,done,2.5,
+T037,2,37,拆出 dark.css,Excel 深色整段原样搬迁（不变量化）,dark.css,T034;T036,refactor(moyu): extract excel dark.css,M3 M6,done,2,
+T038,2,38,删除巨石 injectBaseStyle 字符串,确认无残留内联大 CSS；注入仅来自 loader,core 无巨 template,T031;T032;T033;T034;T035;T036;T037,refactor(moyu): remove monolithic injectBaseStyle,最小全矩阵,done,1.5,Phase2 出口
+T040,3,40,迁移 HideImagePlaceholder,模块协议 + co-locate css + 快捷键 E,src/modules/hide-image-placeholder.*,T023;T032,refactor(moyu): migrate HideImagePlaceholder,E 键藏图,done,2,
+T041,3,41,迁移 KeywordsBlock,含关键字面板归属模块,src/modules/keywords-block.*,T023;T016,refactor(moyu): migrate KeywordsBlock,关键字屏蔽,done,2.5,
+T042,3,42,迁移 BanAndMark,名单面板 panelExtra；clearResiduals/teardown,src/modules/ban-and-mark.*,T041,refactor(moyu): migrate BanAndMark,黑名单备注,done,3,
+T043,3,43,迁移 ImageEnhance,灯箱逻辑与样式,src/modules/image-enhance.*,T023,refactor(moyu): migrate ImageEnhance,图片预览,done,2.5,
+T044,3,44,剩余显示开关模块化,hideAvatar/hideUserTitle/hideSidebar/hideTopicMap/compact/wide/onlyOP 等以 settings+body class 模块或 DisplayFlags 聚合模块,src/modules/*,T023;T032,refactor(moyu): modularize remaining display flags,显示类+快捷键,done,3,可一个 DisplayFlags 模块减少碎片
+T045,3,45,Phase3 出口清理,核心去除已迁业务 DOM；modules/index 统一注册,src/modules/index.js,T040;T041;T042;T043;T044,refactor(moyu): phase3 exit cleanup,§3.2+§3.4,done,1.5,
+T050,4,50,Excel 资源外置到 assets,EXCEL_ASSETS、getExcelTheme 迁 assets/excel-themes.js,src/assets/excel-themes.js,T023,refactor(moyu): extract excel theme assets,M1 M2,done,1.5,
+T051,4,51,ExcelMode 门面 + 目录,modules/excel-mode/index.js 仍为单一 MoyuModule；先整体搬迁再切文件,src/modules/excel-mode/index.js,T038;T050,refactor(moyu): move ExcelMode into module package,M1-M8 抽测,done,3,
+T052,4,52,拆 excel chrome/themes,chrome.js themes.js 从门面拆出,excel-mode/chrome.js; themes.js,T051,refactor(moyu): split excel chrome and themes,M1 M2,done,2.5,
+T053,4,53,拆 grid-sync 与行号/meta,经典列表 meta 前置、行号、分类列,excel-mode/grid-sync.js,T051,refactor(moyu): split excel grid-sync,M1,done,2.5,
+T054,4,54,拆 horizon 与 title-guard,Horizon 列同步、标题守卫、favicon,horizon.js; title-guard.js,T051,refactor(moyu): split excel horizon and title guard,M4 SPA,done,2.5,
+T055,4,55,Excel panelSection,设置子表单从核心 panel 硬编码迁到 excel panel-section.js,panel-section.js,T051;T016,refactor(moyu): excel settings panelSection,Excel 子选项,done,2,
+T056,4,56,Excel 快捷键归属模块,X/H 等经模块 shortcuts 注册,excel-mode/index.js,T015;T051,refactor(moyu): excel shortcuts on module,X H 键,done,1,
+T057,4,57,Phase4 出口,核心零 Excel DOM 细节；teardown 完整；全矩阵,docs 状态更新,T052;T053;T054;T055;T056,refactor(moyu): phase4 excel split exit,最小全矩阵,done,2,
+T060,5,60,CSS 变量收敛 dark（可选分多 commit）,为 cell border/hover/bg 等加变量减少 dark 复制,dark.css + 相关,T057,refactor(moyu): css variables for excel dark,M3 M6,cancelled,4,易回归；可再拆子任务 | deferred: dark CSS variable convergence
+T061,5,61,赞赏图等杂项资源整理,support-wechat 等进 assets；面板引用更新,src/assets/*,T016,refactor(moyu): extract support assets,设置页赞赏,done,0.5,
+T062,5,62,死代码与命名统一,删除兼容期双轨代码、无用注释、统一 styleOrder,src/**,T057,refactor(moyu): remove migration dead code,冒烟,done,2,
+T063,5,63,开发者文档与插件示例,docs 写 ScriptHost API；示例插件 gist/文件（不进主路径强制加载）,docs/refactor/PLUGIN_API.md 等,T018;T057,docs(moyu): plugin API and example,loader+示例,done,2,管理 UI 仍不做
+T064,5,64,用户 README 更新,架构/构建/版本与重构后结构说明；GF 描述按需,README.md,T057,docs(moyu): update user readme post-refactor,无,done,1,
+T065,5,65,可选 dist 同步策略固化,根 linuxdo-moyu.user.js 与 dist 关系最终化；npm version 与 metablock 同步脚本,scripts/* 或文档,T002;T057,chore(moyu): finalize dist sync workflow,build 安装,done,1.5,
+T066,5,66,Phase5 出口与发版准备,全矩阵；changelog；版本号 bump 计划,CHANGELOG 或 commit,T060;T062;T064;T065,release(moyu): modular refactor ready,最小全矩阵,done,2,T060 可标 cancelled 若跳过

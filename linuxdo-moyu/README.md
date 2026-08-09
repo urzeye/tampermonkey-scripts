@@ -167,6 +167,22 @@ Excel 深色阅读路径。
 
 ---
 
+
+## 开发构建
+
+源码在 `src/`，使用 Rollup 打包：
+
+```bash
+cd linuxdo-moyu
+npm install
+npm run build    # → dist/linuxdo-moyu.user.js，并同步根目录 linuxdo-moyu.user.js
+npm run watch    # 开发监视
+```
+
+- 正式发布 / Greasy Fork：使用 **`dist/linuxdo-moyu.user.js`**（或同步后的根目录同名文件）
+- 重构计划与任务：[docs/refactor/](./docs/refactor/)
+- 插件口子说明：[docs/refactor/PLUGIN_API.md](./docs/refactor/PLUGIN_API.md)
+
 ## 开发 / 重构
 
 脚本正从单文件巨石迁向 **Rollup 多模块源码 + dist 单文件发布**。计划、模块协议与任务表：
