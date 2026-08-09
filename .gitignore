@@ -153,3 +153,6 @@ linuxdo-moyu/test/package-lock.json
 
 # *.html
 # *.htm
+
+# linuxdo-moyu build
+linuxdo-moyu/node_modules/
