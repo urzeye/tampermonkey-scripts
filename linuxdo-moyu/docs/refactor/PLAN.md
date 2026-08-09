@@ -1,5 +1,10 @@
 # linuxdo-moyu 重构总计划
 
+> **文档状态（v1.2.0）**：主路径（源码拆分 + Rollup 单文件 + 模块迁移）已落地。  
+> 面板 registry 全驱动、快捷键完全模块化、`@require` dev 构建等仍为 **hybrid / 未做**——以 [README.md](./README.md) 与 `tasks.csv` 为准。  
+> 下文阶段描述保留为历史规划，出口勾选见各 Phase 注释。
+
+
 ## 1. 背景
 
 `linuxdo-moyu.user.js` 从约 3k 行膨胀到约 9.1k 行。体量构成大致为：
@@ -152,6 +157,8 @@ src/**  --Rollup-->  dist/linuxdo-moyu.user.js   (GF / 用户)
 
 **出口标准**：`npm run build` 产出可安装脚本，目测与 v1.1.35 行为一致。
 
+**v1.2.0 记录**：已达成（发布物为模块化源码构建的 bundle；版本号 1.2.0）。
+
 ### Phase 1 — 模块协议与核心总线
 
 - 实现 `defineModule` / Module 契约（见 MODULE_PROTOCOL.md）。
@@ -258,6 +265,7 @@ src/**  --Rollup-->  dist/linuxdo-moyu.user.js   (GF / 用户)
 
 ## 13. 文档维护
 
-- 任务状态以 `tasks.csv` 的 `status` 列为准（`pending` / `in_progress` / `done` / `cancelled`）。
+- 任务状态以 `tasks.csv` 的 `status` 列为准（`pending` / `in_progress` / `done` / `partial` / `cancelled`）。
+- `partial`：主干交付但协议/文档宣称的完整形态未齐（见 notes）。
 - 阶段完成时更新本文件 §7 出口勾选（可用 `- [x]`）。
 - 若决策变更（例如放弃 @require 调试构建），先改 PLAN 再改任务。

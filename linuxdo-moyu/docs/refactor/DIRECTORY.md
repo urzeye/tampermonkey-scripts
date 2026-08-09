@@ -1,6 +1,68 @@
 # 目标目录与 Rollup 构建
 
-## 1. 目标树（Phase 0 起逐步长成）
+## 0. 当前 as-built（v1.2.0）
+
+> 下列为**仓库实际结构**。下文 §1「目标树」保留规划对照；未单独成文件的能力多半合入 `core/script.js` 或 `shared/utils.js`。
+
+```text
+linuxdo-moyu/
+├── README.md
+├── package.json                 # build / watch / sync-root
+├── package-lock.json
+├── rollup.config.mjs            # metablock banner + css-as-string + sync root
+├── metablock.json
+├── scripts/sync-dist.js
+├── linuxdo-moyu.user.js         # 与 dist 同步的发布副本（build 时写入）
+├── dist/
+│   └── linuxdo-moyu.user.js     # 正式单文件 bundle
+├── src/
+│   ├── main.js
+│   ├── core/
+│   │   ├── script.js            # 总线 + 面板 + SPA + 快捷键 switch + FAB…
+│   │   ├── settings-registry.js
+│   │   ├── style-loader.js
+│   │   ├── shortcuts.js         # 收集 module.shortcuts（模块侧尚未大量使用）
+│   │   └── plugin-loader.js
+│   ├── shared/
+│   │   ├── constants.js
+│   │   ├── dom.js               # qs / qsa / debounce / throttle
+│   │   └── utils.js             # storage、页面判断、notify、dialog、色板等
+│   ├── modules/
+│   │   ├── index.js
+│   │   ├── open-in-new-tab.js
+│   │   ├── image-enhance.js
+│   │   ├── hide-image-placeholder.js
+│   │   ├── ban-and-mark.js
+│   │   ├── keywords-block.js
+│   │   ├── hide-emoji-text.js
+│   │   ├── highlight-op.js
+│   │   ├── fab-controller.js
+│   │   └── excel-mode/
+│   │       ├── index.js
+│   │       ├── chrome.js
+│   │       ├── themes.js
+│   │       ├── grid-sync.js
+│   │       ├── horizon.js
+│   │       ├── lifecycle.js     # 含 title-guard
+│   │       └── styles/*.css
+│   ├── styles/
+│   │   ├── base.css
+│   │   └── features.css
+│   └── assets/
+│       ├── excel-themes.js
+│       └── support-wechat.js
+└── docs/
+    ├── README.md
+    ├── preview-*.png
+    └── refactor/
+```
+
+**有意未做 / 规划有但未建文件**：`dist/linuxdo-moyu.dev.user.js`（@require 调试）、`core/panel.js`、`core/storage.js`、`core/spa-observer.js`、`excel-mode/panel-section.js`、`demo.js` 等——见 [README 落地情况](./README.md)。
+
+---
+
+
+## 1. 目标树（规划对照；部分文件未单独落地）
 
 ```text
 linuxdo-moyu/

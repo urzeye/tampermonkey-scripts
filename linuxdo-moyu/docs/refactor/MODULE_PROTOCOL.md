@@ -418,9 +418,13 @@ export const ExcelMode = {
 
 ## 12. 实现检查清单（Phase 1 出口）
 
-- [ ] `addModule` 收集 settings/style/shortcuts
-- [ ] 旧三方法模块仍可用
-- [ ] 面板由 registry 生成至少 4 个小模块的开关
-- [ ] 快捷键总线替换对应 switch 分支
-- [ ] `loadPluginsFromGlobal` 存在；空数组时无副作用
-- [ ] 单模块 throw 有日志且脚本继续
+> 对照 v1.2.0 实现（详见 [README 落地情况](./README.md)）。
+
+- [x] `addModule` 收集 settings/style（shortcuts 收集器有，模块侧几乎未声明）
+- [x] 旧三方法模块仍可用（`init` / `onApply` / `render`）
+- [ ] 面板由 registry 生成至少 4 个小模块的开关 ← **未完成**：面板仍硬编码
+- [ ] 快捷键总线替换对应 switch 分支 ← **部分**：bus 已接线，主路径仍是 core `switch`
+- [x] `loadPluginsFromGlobal` 存在；空数组时无副作用
+- [x] 单模块 throw 有日志且脚本继续
+
+**后续（非 Phase1 阻塞，协议已预留）**：`panelExtra` / `panelSection` 接线、模块 `shortcuts` 声明、插件 settings 合并进运行时与面板。

@@ -10,9 +10,9 @@
 | `preview-topic-dark.png` | 帖子详情 · 深色 |
 | `preview-settings.png` | 设置面板 |
 
-## 重构计划（开发中）
+## 重构计划与实现说明
 
-模块化 / Rollup / CSS 拆分的计划与任务跟踪见：
+模块化 / Rollup / CSS 拆分已落地（v1.2.0）；计划原文、**as-built 差异**与任务状态见：
 
 **[refactor/](./refactor/)**
 
