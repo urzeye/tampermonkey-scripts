@@ -82,6 +82,8 @@ out
 # Nuxt.js build / generate output
 .nuxt
 dist
+!linuxdo-moyu/dist/
+!linuxdo-moyu/dist/**
 
 # Gatsby files
 .cache/
@@ -156,3 +158,5 @@ linuxdo-moyu/test/package-lock.json
 
 # linuxdo-moyu build
 linuxdo-moyu/node_modules/
+!linuxdo-moyu/dist/
+!linuxdo-moyu/dist/**
