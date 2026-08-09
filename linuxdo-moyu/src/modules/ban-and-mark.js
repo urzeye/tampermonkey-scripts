@@ -1,6 +1,6 @@
 /** BanAndMark */
 import { PREFIX } from '../shared/constants.js';
-import { $, $$ } from '../shared/dom.js';
+import { qs, qsa } from '../shared/dom.js';
 import { notify, promptDialog, randomMarkColor, markFgFor } from '../shared/utils.js';
 
 export const BanAndMark = {
@@ -10,17 +10,17 @@ export const BanAndMark = {
 	],
 	styleOrder: 100,
 	clearResiduals() {
-		$$('.topic-list-item').forEach((row) => {
+		qsa('.topic-list-item').forEach((row) => {
 			if (row.dataset.ldmyBanHide !== '1' && !row.classList.contains(`${PREFIX}-banned-post`)) return;
 			row.classList.remove(`${PREFIX}-banned-post`);
 			delete row.dataset.ldmyBanHide;
 			row.style.display = '';
 		});
-		$$('.topic-post').forEach((post) => {
+		qsa('.topic-post').forEach((post) => {
 			post.classList.remove(`${PREFIX}-banned-post`, `${PREFIX}-ban-collapsed`);
 			post.querySelector(`.${PREFIX}-ban-placeholder`)?.remove();
 		});
-		$$(`.${PREFIX}-user-actions, .${PREFIX}-mark-tags`).forEach((el) => el.remove());
+		qsa(`.${PREFIX}-user-actions, .${PREFIX}-mark-tags`).forEach((el) => el.remove());
 	},
 	/** 备注标签删除：document 级事件委托（capture 抢在页面 handler 前），renderPage 重建 DOM 也不丢监听 */
 	init(script) {
@@ -79,7 +79,7 @@ export const BanAndMark = {
 		const markMap = new Map(script.markList.map((m) => [m.username, m]));
 
 		// topic list: hide topics whose first poster is banned
-		$$('.topic-list-item').forEach((row) => {
+		qsa('.topic-list-item').forEach((row) => {
 			const first = row.querySelector('.posters a[data-user-card], a[data-user-card]');
 			const user = first?.getAttribute('data-user-card');
 			const blocked = !!(user && banSet.has(user));
@@ -99,7 +99,7 @@ export const BanAndMark = {
 			}
 		});
 
-		$$('.topic-post').forEach((post) => {
+		qsa('.topic-post').forEach((post) => {
 			const userEl = post.querySelector('[data-user-card]');
 			const username = userEl?.getAttribute('data-user-card');
 			if (!username) return;

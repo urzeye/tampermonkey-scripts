@@ -1,5 +1,5 @@
 import { PREFIX } from '../../shared/constants.js';
-import { $, $$ } from '../../shared/dom.js';
+import { qs, qsa } from '../../shared/dom.js';
 
 /** @type excelHorizon */
 export const excelHorizon = {
@@ -19,7 +19,7 @@ export const excelHorizon = {
 	 */
 	syncHorizonHeader(script) {
 		if (!document.body.classList.contains(`${PREFIX}-excel-horizon`)) return;
-		const table = $('table.topic-list');
+		const table = qs('table.topic-list');
 		if (!table) return;
 		const headRow = table.querySelector('thead tr, .topic-list-header tr');
 		if (!headRow) return;
@@ -142,9 +142,9 @@ export const excelHorizon = {
 	},
 
 	clearHorizonHeader() {
-		$$(`table.topic-list colgroup.${PREFIX}-excel-cols`).forEach((el) => el.remove());
-		$$('table.topic-list th[data-ldmy-col]').forEach((th) => th.remove());
-		$$(`table.topic-list th .${PREFIX}-excel-th-label`).forEach((el) => el.remove());
+		qsa(`table.topic-list colgroup.${PREFIX}-excel-cols`).forEach((el) => el.remove());
+		qsa('table.topic-list th[data-ldmy-col]').forEach((th) => th.remove());
+		qsa(`table.topic-list th .${PREFIX}-excel-th-label`).forEach((el) => el.remove());
 	},
 
 	/** Horizon：按 HORIZON_COLS 重排单元格，隐藏创建者列 */
@@ -153,7 +153,7 @@ export const excelHorizon = {
 		if (!document.body.classList.contains(`${PREFIX}-excel-horizon`)) return;
 		this.syncHorizonHeader(script);
 		const wanted = this.HORIZON_COLS.map((c) => c.cls);
-		$$('table.topic-list .topic-list-item').forEach((row) => {
+		qsa('table.topic-list .topic-list-item').forEach((row) => {
 			const pick = (cls) =>
 				Array.from(row.children).find((c) => c.classList?.contains(cls));
 			const ordered = wanted.map(pick).filter(Boolean);

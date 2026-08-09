@@ -87,8 +87,8 @@
 	};
 
 	/** DOM 与节流工具 */
-	const $ = (sel, root = document) => root.querySelector(sel);
-	const $$$1 = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+	const qs = (sel, root = document) => root.querySelector(sel);
+	const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 	function debounce(fn, wait = 120) {
 		let t;
@@ -127,28 +127,28 @@
 	}
 
 	function isTopicListPage() {
-		return !!$('.topic-list, .latest-topic-list, .category-list');
+		return !!qs('.topic-list, .latest-topic-list, .category-list');
 	}
 
 	function isTopicPage() {
-		return !!$('.topic-post, #topic, .post-stream');
+		return !!qs('.topic-post, #topic, .post-stream');
 	}
 
 	function isSearchPage() {
 		return (
 			document.body.classList.contains('search-page') ||
-			!!$('.search-container, .fps-result-entries, .full-page-search') ||
+			!!qs('.search-container, .fps-result-entries, .full-page-search') ||
 			/^\/search(?:\/|$|\?)/.test(location.pathname)
 		);
 	}
 
 	function getTopicOwnerUsername() {
-		const op = $('.topic-post.topic-owner [data-user-card], .topic-post.post--topic-owner [data-user-card]');
+		const op = qs('.topic-post.topic-owner [data-user-card], .topic-post.post--topic-owner [data-user-card]');
 		return op ? op.getAttribute('data-user-card') : null;
 	}
 
 	function notify(msg, ms = 1800) {
-		let box = $(`#${PREFIX}-toast-box`);
+		let box = qs(`#${PREFIX}-toast-box`);
 		if (!box) {
 			box = document.createElement('div');
 			box.id = `${PREFIX}-toast-box`;
@@ -217,7 +217,7 @@
 	/** 自定义输入对话框（替代原生 prompt/alert） */
 	function promptDialog({ title = '', fields = [], okText = '确定' } = {}) {
 		return new Promise((resolve) => {
-			$(`#${PREFIX}-dialog`)?.remove();
+			qs(`#${PREFIX}-dialog`)?.remove();
 			const dlg = document.createElement('div');
 			dlg.id = `${PREFIX}-dialog`;
 			dlg.innerHTML = `
@@ -729,7 +729,7 @@
 
 		// ---- UI ----
 		ensureFab() {
-			if ($(`#${PREFIX}-fab`)) return;
+			if (qs(`#${PREFIX}-fab`)) return;
 			const fab = document.createElement('div');
 			fab.id = `${PREFIX}-fab`;
 			fab.innerHTML = `
@@ -759,7 +759,7 @@
 				if (action === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
 				if (action === 'reply') this.openQuickReply();
 				if (action === 'floor') {
-					const bar = $(`.${PREFIX}-floor-bar`);
+					const bar = qs(`.${PREFIX}-floor-bar`);
 					if (!bar) return;
 					const willOpen = !bar.classList.contains('open');
 					bar.classList.toggle('open', willOpen);
@@ -774,7 +774,7 @@
 			document.body.appendChild(fab);
 
 			// floor bar
-			if (!$(`.${PREFIX}-floor-bar`)) {
+			if (!qs(`.${PREFIX}-floor-bar`)) {
 				const bar = document.createElement('div');
 				bar.className = `${PREFIX}-floor-bar`;
 				bar.innerHTML = `
@@ -785,9 +785,9 @@
 					const n = parseInt(bar.querySelector('input').value, 10);
 					if (!n) return;
 					const el =
-						$(`.topic-post[data-post-number="${n}"]`) ||
-						$(`#post_${n}`) ||
-						$(`a[href$="/${n}"]`);
+						qs(`.topic-post[data-post-number="${n}"]`) ||
+						qs(`#post_${n}`) ||
+						qs(`a[href$="/${n}"]`);
 					if (el) {
 						el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 						bar.classList.remove('open');
@@ -815,7 +815,7 @@
 			}
 
 			// only OP tip
-			if (!$(`#${PREFIX}-only-op-tip`)) {
+			if (!qs(`#${PREFIX}-only-op-tip`)) {
 				const tip = document.createElement('div');
 				tip.id = `${PREFIX}-only-op-tip`;
 				tip.innerHTML = `<span>只看楼主中</span><strong>点击关闭</strong>`;
@@ -831,7 +831,7 @@
 
 		openPanel() {
 			this.ensurePanel();
-			const overlay = $(`#${PREFIX}-overlay`);
+			const overlay = qs(`#${PREFIX}-overlay`);
 			overlay.classList.add('open');
 			this._panelOpen = true;
 			// 滑块会写内存做即时预览；关闭未保存时用快照还原
@@ -843,7 +843,7 @@
 		}
 
 		closePanel() {
-			const overlay = $(`#${PREFIX}-overlay`);
+			const overlay = qs(`#${PREFIX}-overlay`);
 			if (overlay) overlay.classList.remove('open');
 			this._panelOpen = false;
 			// 取消：还原滑块预览（未点保存的改动不保留）
@@ -854,11 +854,11 @@
 			}
 			this.applyBodyFlags();
 			// remove subpanels
-			$$$1(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
+			qsa(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
 		}
 
 		refreshPanelValues() {
-			$$$1(`#${PREFIX}-panel [data-key]`).forEach((el) => {
+			qsa(`#${PREFIX}-panel [data-key]`).forEach((el) => {
 				const key = el.getAttribute('data-key');
 				const type = el.getAttribute('data-type') || 'normal';
 				const source = type === 'advanced' ? this.advanced : this.normal;
@@ -935,7 +935,7 @@
 		}
 
 		ensurePanel() {
-			if ($(`#${PREFIX}-overlay`)) return;
+			if (qs(`#${PREFIX}-overlay`)) return;
 
 			const normalLeft = [
 				{ key: 'hideAvatar', label: '隐藏头像', tip: '快捷键 Q' },
@@ -1231,7 +1231,7 @@
 						}
 					}
 					if (act === 'import') {
-						$(`#${PREFIX}-import-file`).click();
+						qs(`#${PREFIX}-import-file`).click();
 					}
 					if (act === 'reset') {
 						if (confirm('确定恢复默认设置？（黑名单/关键字不会清空）')) {
@@ -1292,7 +1292,7 @@
 		}
 
 		readPanelToMemory() {
-			$$$1(`#${PREFIX}-panel [data-key]`).forEach((el) => {
+			qsa(`#${PREFIX}-panel [data-key]`).forEach((el) => {
 				const key = el.getAttribute('data-key');
 				const type = el.getAttribute('data-type') || 'normal';
 				const target = type === 'advanced' ? this.advanced : this.normal;
@@ -1323,7 +1323,7 @@
 		}
 
 		updateFabVisibility() {
-			const fab = $(`#${PREFIX}-fab`);
+			const fab = qs(`#${PREFIX}-fab`);
 			if (!fab) return;
 			const topBtn = fab.querySelector('[data-action="top"]');
 			const replyBtn = fab.querySelector('[data-action="reply"]');
@@ -1344,12 +1344,12 @@
 				'button.reply.create',
 			];
 			for (const sel of selectors) {
-				const btn = $(sel);
+				const btn = qs(sel);
 				if (btn && !btn.disabled && btn.offsetParent !== null) return btn;
 			}
 			// 兜底：有些按钮被 Excel CSS 藏了，仍可程序点击
 			for (const sel of selectors) {
-				const btn = $(sel);
+				const btn = qs(sel);
 				if (btn && !btn.disabled) return btn;
 			}
 			return null;
@@ -1357,10 +1357,10 @@
 
 		focusComposerInput(attempt = 0) {
 			const input =
-				$('#reply-control textarea.d-editor-input') ||
-				$('#reply-control .d-editor-input') ||
-				$('#reply-control textarea') ||
-				$('.d-editor-input');
+				qs('#reply-control textarea.d-editor-input') ||
+				qs('#reply-control .d-editor-input') ||
+				qs('#reply-control textarea') ||
+				qs('.d-editor-input');
 			if (input) {
 				try {
 					input.focus({ preventScroll: false });
@@ -1381,7 +1381,7 @@
 				notify('仅帖内页可快速回复');
 				return;
 			}
-			const composer = $('#reply-control');
+			const composer = qs('#reply-control');
 			const alreadyOpen =
 				composer &&
 				!composer.classList.contains('closed') &&
@@ -1389,7 +1389,7 @@
 					composer.classList.contains('edit-title') ||
 					composer.classList.contains('draft') ||
 					composer.classList.contains('private-message') ||
-					!!$('#reply-control .d-editor-input, #reply-control textarea'));
+					!!qs('#reply-control .d-editor-input, #reply-control textarea'));
 			if (alreadyOpen && this.focusComposerInput()) return;
 
 			const nativeBtn = this.findNativeReplyButton();
@@ -1406,9 +1406,9 @@
 		}
 
 		openBanPanel() {
-			const panel = $(`#${PREFIX}-panel`);
+			const panel = qs(`#${PREFIX}-panel`);
 			if (!panel) return;
-			$$$1(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
+			qsa(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
 			const sub = document.createElement('div');
 			sub.className = `${PREFIX}-subpanel`;
 			const renderList = () => {
@@ -1498,9 +1498,9 @@
 		}
 
 		openKeywordPanel() {
-			const panel = $(`#${PREFIX}-panel`);
+			const panel = qs(`#${PREFIX}-panel`);
 			if (!panel) return;
-			$$$1(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
+			qsa(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
 			const sub = document.createElement('div');
 			sub.className = `${PREFIX}-subpanel`;
 			const render = () => {
@@ -1788,7 +1788,7 @@
 				this.open(script, img);
 			}, true);
 			document.addEventListener('keydown', (e) => {
-				const viewer = $(`.${PREFIX}-img-viewer`);
+				const viewer = qs(`.${PREFIX}-img-viewer`);
 				if (!viewer) return;
 				if (e.code === 'Escape') this.close();
 				if (e.code === 'ArrowLeft') this.show(this.index - 1);
@@ -1797,7 +1797,7 @@
 		},
 		open(script, img) {
 			const post = img.closest('.cooked') || document;
-			this.list = $$$1('.cooked img:not(.emoji)', post.closest('.topic-post') || post).map((i) => {
+			this.list = qsa('.cooked img:not(.emoji)', post.closest('.topic-post') || post).map((i) => {
 				const a = i.closest('a.lightbox');
 				return a?.href || i.currentSrc || i.src;
 			});
@@ -1913,7 +1913,7 @@
 			this.applyTransform();
 		},
 		close() {
-			$$$1(`.${PREFIX}-img-viewer`).forEach((el) => el.remove());
+			qsa(`.${PREFIX}-img-viewer`).forEach((el) => el.remove());
 			this._viewer = null;
 		},
 	};
@@ -1952,7 +1952,7 @@
 		setRevealed(ph, target, open) {
 			target.classList.toggle(`${PREFIX}-img-revealed`, open);
 			if (!target.matches?.('img')) {
-				$$$1('img:not(.emoji)', target).forEach((img) => {
+				qsa('img:not(.emoji)', target).forEach((img) => {
 					img.classList.toggle(`${PREFIX}-img-revealed`, open);
 				});
 			}
@@ -1995,21 +1995,21 @@
 					? count
 					: target.matches?.('img')
 						? 1
-						: Math.max(1, $$$1('img:not(.emoji)', target).length || 1);
+						: Math.max(1, qsa('img:not(.emoji)', target).length || 1);
 			const ph = this.makePh(n, target);
 			target.insertAdjacentElement('beforebegin', ph);
 		},
 		render(script) {
 			if (!script.normal.hideImage) return;
-			$$$1('.cooked').forEach((cooked) => {
-				$$$1('.lightbox-wrapper', cooked).forEach((wrap) => {
+			qsa('.cooked').forEach((cooked) => {
+				qsa('.lightbox-wrapper', cooked).forEach((wrap) => {
 					this.attach(wrap);
 				});
-				$$$1('.image-wrapper', cooked).forEach((wrap) => {
+				qsa('.image-wrapper', cooked).forEach((wrap) => {
 					if (wrap.closest('.lightbox-wrapper')) return;
 					this.attach(wrap);
 				});
-				$$$1('img:not(.emoji)', cooked).forEach((img) => {
+				qsa('img:not(.emoji)', cooked).forEach((img) => {
 					if (img.closest('.lightbox-wrapper, .image-wrapper')) return;
 					// 跳过站外 onebox 图标等极小图可选；保持与 hide CSS 一致全部占位
 					this.attach(img, 1);
@@ -2027,17 +2027,17 @@
 		],
 		styleOrder: 100,
 		clearResiduals() {
-			$$$1('.topic-list-item').forEach((row) => {
+			qsa('.topic-list-item').forEach((row) => {
 				if (row.dataset.ldmyBanHide !== '1' && !row.classList.contains(`${PREFIX}-banned-post`)) return;
 				row.classList.remove(`${PREFIX}-banned-post`);
 				delete row.dataset.ldmyBanHide;
 				row.style.display = '';
 			});
-			$$$1('.topic-post').forEach((post) => {
+			qsa('.topic-post').forEach((post) => {
 				post.classList.remove(`${PREFIX}-banned-post`, `${PREFIX}-ban-collapsed`);
 				post.querySelector(`.${PREFIX}-ban-placeholder`)?.remove();
 			});
-			$$$1(`.${PREFIX}-user-actions, .${PREFIX}-mark-tags`).forEach((el) => el.remove());
+			qsa(`.${PREFIX}-user-actions, .${PREFIX}-mark-tags`).forEach((el) => el.remove());
 		},
 		/** 备注标签删除：document 级事件委托（capture 抢在页面 handler 前），renderPage 重建 DOM 也不丢监听 */
 		init(script) {
@@ -2096,7 +2096,7 @@
 			const markMap = new Map(script.markList.map((m) => [m.username, m]));
 
 			// topic list: hide topics whose first poster is banned
-			$$$1('.topic-list-item').forEach((row) => {
+			qsa('.topic-list-item').forEach((row) => {
 				const first = row.querySelector('.posters a[data-user-card], a[data-user-card]');
 				const user = first?.getAttribute('data-user-card');
 				const blocked = !!(user && banSet.has(user));
@@ -2116,7 +2116,7 @@
 				}
 			});
 
-			$$$1('.topic-post').forEach((post) => {
+			qsa('.topic-post').forEach((post) => {
 				const userEl = post.querySelector('[data-user-card]');
 				const username = userEl?.getAttribute('data-user-card');
 				if (!username) return;
@@ -2300,7 +2300,7 @@
 			return compiled.some((k) => lower.includes(k));
 		},
 		clearBlocked() {
-			$$$1(`.${PREFIX}-kw-blocked`).forEach((el) => el.classList.remove(`${PREFIX}-kw-blocked`));
+			qsa(`.${PREFIX}-kw-blocked`).forEach((el) => el.classList.remove(`${PREFIX}-kw-blocked`));
 		},
 		render(script) {
 			// 先清理，保证关闭功能 / 清空关键字后可恢复
@@ -2311,14 +2311,14 @@
 			const useRegex = !!script.advanced.keywordsUseRegex;
 
 			if (script.advanced.keywordsMatchTitle) {
-				$$$1('.topic-list-item').forEach((row) => {
+				qsa('.topic-list-item').forEach((row) => {
 					const title =
 						row.querySelector('a.raw-topic-link, a.title, .main-link')?.textContent || '';
 					if (this.match(compiled, title, useRegex)) {
 						row.classList.add(`${PREFIX}-kw-blocked`);
 					}
 				});
-				$$$1('.fps-result').forEach((row) => {
+				qsa('.fps-result').forEach((row) => {
 					const title =
 						row.querySelector('a.search-link .topic-title, a.search-link, .topic-title')?.textContent ||
 						'';
@@ -2330,13 +2330,13 @@
 
 			// 正文关键字只匹配各楼层内容；标题匹配仅作用于列表页，避免进帖后误伤全部回复
 			if (script.advanced.keywordsMatchContent) {
-				$$$1(`.fps-result:not(.${PREFIX}-kw-blocked)`).forEach((row) => {
+				qsa(`.fps-result:not(.${PREFIX}-kw-blocked)`).forEach((row) => {
 					const blurb = row.querySelector('.blurb')?.textContent || '';
 					if (this.match(compiled, blurb, useRegex)) {
 						row.classList.add(`${PREFIX}-kw-blocked`);
 					}
 				});
-				$$$1('.topic-post').forEach((post) => {
+				qsa('.topic-post').forEach((post) => {
 					const content = post.querySelector('.cooked')?.innerText || '';
 					if (!this.match(compiled, content, useRegex)) return;
 					// 不隐藏主楼，避免整个帖子空白
@@ -2361,7 +2361,7 @@
 		styleOrder: 100,
 		render(script) {
 			if (!script.normal.hideEmoji) return;
-			$$$1('.cooked img.emoji, img.emoji').forEach((img) => {
+			qsa('.cooked img.emoji, img.emoji').forEach((img) => {
 				if (img.dataset.ldmyEmoji) return;
 				img.dataset.ldmyEmoji = '1';
 				if (img.nextSibling && img.nextSibling.classList && img.nextSibling.classList.contains(`${PREFIX}-emoji-alt`))
@@ -2390,7 +2390,7 @@
 			if (!script.normal.highlightOP && !script.normal.onlyOP) return;
 			const op = getTopicOwnerUsername();
 			if (!op) return;
-			$$$1('.topic-post').forEach((post) => {
+			qsa('.topic-post').forEach((post) => {
 				const u = post.querySelector('[data-user-card]')?.getAttribute('data-user-card');
 				if (u === op) {
 					post.classList.add('topic-owner', 'post--topic-owner');
@@ -2695,7 +2695,7 @@
 		},
 
 		currentUsername() {
-			const el = $('[data-user-card]');
+			const el = qs('[data-user-card]');
 			return el ? el.getAttribute('data-user-card') || '' : '';
 		},
 
@@ -2703,10 +2703,10 @@
 		getContextNav() {
 			// 全页搜索：公式栏显示「搜索 › 关键词」
 			if (isSearchPage()) {
-				const termInput = $('.search-query, .full-page-search, input[type="search"].search');
+				const termInput = qs('.search-query, .full-page-search, input[type="search"].search');
 				const term =
 					(termInput?.value || '').trim() ||
-					$('.search-page-heading .term, .result-count .term')?.textContent?.trim() ||
+					qs('.search-page-heading .term, .result-count .term')?.textContent?.trim() ||
 					'';
 				return {
 					catName: '搜索',
@@ -2718,17 +2718,17 @@
 			}
 
 			const catA =
-				$('a.badge-category, .badge-category__wrapper a, .topic-category a.badge-category__wrapper, .category-name a') ||
-				$('a[href*="/c/"]');
+				qs('a.badge-category, .badge-category__wrapper a, .topic-category a.badge-category__wrapper, .category-name a') ||
+				qs('a[href*="/c/"]');
 			let catName =
 				catA?.textContent?.trim() ||
-				$('.badge-category__name')?.textContent?.trim() ||
+				qs('.badge-category__name')?.textContent?.trim() ||
 				'';
 			let catHref = catA?.getAttribute?.('href') || '';
 			if (catHref && catHref.startsWith('/')) catHref = location.origin + catHref;
 
-			const titleA = $('a.fancy-title, .fancy-title a, h1 .fancy-title');
-			const titleEl = titleA || $('.fancy-title, h1[data-topic-id], .topic-title');
+			const titleA = qs('a.fancy-title, .fancy-title a, h1 .fancy-title');
+			const titleEl = titleA || qs('.fancy-title, h1[data-topic-id], .topic-title');
 			let topicTitle =
 				(titleA?.textContent || titleEl?.textContent || '')?.trim() || '';
 			let topicHref = titleA?.getAttribute?.('href') || '';
@@ -2741,13 +2741,13 @@
 			// 列表页：优先导航栏选中项 / 分类名
 			if (!isTopicPage()) {
 				const nav =
-					$('#navigation-bar a.active, .nav-pills a.active, .category-breadcrumb .badge-category__name') ||
+					qs('#navigation-bar a.active, .nav-pills a.active, .category-breadcrumb .badge-category__name') ||
 					null;
 				const navText = nav?.textContent?.trim();
 				if (navText) catName = catName || navText;
 				if (!topicTitle) {
 					topicTitle =
-						$('h1, .category-name')?.textContent?.trim() ||
+						qs('h1, .category-name')?.textContent?.trim() ||
 						document.title.replace(/\s*[-|].*$/, '').trim() ||
 						'最新话题';
 				}
@@ -2789,7 +2789,7 @@
 		},
 
 		ensureRoot(script) {
-			let root = $(`#${PREFIX}-excel-root`);
+			let root = qs(`#${PREFIX}-excel-root`);
 			if (!root) {
 				root = document.createElement('div');
 				root.id = `${PREFIX}-excel-root`;
@@ -2828,10 +2828,10 @@
 					if (fish) {
 						try {
 							script.openPanel?.() || script.togglePanel?.(true);
-							const fabBtn = $(`#${PREFIX}-fab-settings, #${PREFIX}-fab .${PREFIX}-fab-btn[data-action="settings"]`);
+							const fabBtn = qs(`#${PREFIX}-fab-settings, #${PREFIX}-fab .${PREFIX}-fab-btn[data-action="settings"]`);
 							fabBtn?.click();
-							$(`#${PREFIX}-fab`)?.classList.add('open');
-							const gear = $$(`#${PREFIX}-fab button, #${PREFIX}-fab .btn`).find((b) =>
+							qs(`#${PREFIX}-fab`)?.classList.add('open');
+							const gear = qsa(`#${PREFIX}-fab button, #${PREFIX}-fab .btn`).find((b) =>
 								/设置|setting/i.test(b.title || b.textContent || '')
 							);
 							gear?.click();
@@ -2849,7 +2849,7 @@
 						const searchRow = e.target.closest?.('.fps-result');
 						const row = listRow || searchRow;
 						if (!row) return;
-						$$(`.topic-list-item.${PREFIX}-excel-row-active, .fps-result.${PREFIX}-excel-row-active`).forEach((r) =>
+						qsa(`.topic-list-item.${PREFIX}-excel-row-active, .fps-result.${PREFIX}-excel-row-active`).forEach((r) =>
 							r.classList.remove(`${PREFIX}-excel-row-active`)
 						);
 						row.classList.add(`${PREFIX}-excel-row-active`);
@@ -2896,7 +2896,7 @@
 
 		setFavicon(on) {
 			if (on) {
-				let link = $(`#${PREFIX}-excel-favicon`);
+				let link = qs(`#${PREFIX}-excel-favicon`);
 				if (!link) {
 					link = document.createElement('link');
 					link.id = `${PREFIX}-excel-favicon`;
@@ -2905,14 +2905,14 @@
 					document.head.appendChild(link);
 				}
 				link.href = EXCEL_FAVICON ;
-				$$('link[rel="icon"], link[rel="shortcut icon"]').forEach((el) => {
+				qsa('link[rel="icon"], link[rel="shortcut icon"]').forEach((el) => {
 					if (el.id !== `${PREFIX}-excel-favicon`) {
 						el.setAttribute('data-ldmy-icon-off', '1');
 						el.remove();
 					}
 				});
 			} else {
-				$(`#${PREFIX}-excel-favicon`)?.remove();
+				qs(`#${PREFIX}-excel-favicon`)?.remove();
 			}
 		},
 
@@ -2946,9 +2946,9 @@
 				};
 			}
 			const n =
-				$$('table.topic-list .topic-list-item:not(.ldmy-banned-post)').length ||
-				$$('.fps-result-entries .fps-result:not(.ldmy-kw-blocked)').length ||
-				$$('.topic-post:not(.ldmy-banned-post)').length;
+				qsa('table.topic-list .topic-list-item:not(.ldmy-banned-post)').length ||
+				qsa('.fps-result-entries .fps-result:not(.ldmy-kw-blocked)').length ||
+				qsa('.topic-post:not(.ldmy-banned-post)').length;
 			if (countEl) countEl.textContent = n ? `${n} 行` : '';
 			// A1 区：默认展示 板块 › 标题（可点击跳转）
 			if (fxCell) fxCell.textContent = 'A1';
@@ -2979,7 +2979,7 @@
 					'd-header',
 					'd-header-wrap',
 				];
-				$$('body > *').forEach((n) => {
+				qsa('body > *').forEach((n) => {
 					if (!n || n.nodeType !== 1) return;
 					if (n.id && skipId.has(n.id)) return;
 					if (skipClass.some((c) => n.classList && n.classList.contains(c))) return;
@@ -3205,13 +3205,13 @@
 	/** @type excelGridSync */
 	const excelGridSync = {
 		clearRowNums() {
-			$$$1(`.${PREFIX}-excel-rownum`).forEach((el) => el.remove());
+			qsa(`.${PREFIX}-excel-rownum`).forEach((el) => el.remove());
 		},
 
 		applyRowNums(script) {
 			this.clearRowNums();
 			if (!script.normal.excelMode || !script.advanced.excelShowRowIndex) return;
-			const table = $('table.topic-list');
+			const table = qs('table.topic-list');
 			if (!table) return;
 			const headRow = table.querySelector('thead tr');
 			if (headRow && !headRow.querySelector(`.${PREFIX}-excel-rownum`)) {
@@ -3221,7 +3221,7 @@
 				th.innerHTML = '<span class="sr-only">#</span>';
 				headRow.insertBefore(th, headRow.firstChild);
 			}
-			$$$1('table.topic-list .topic-list-item').forEach((row, i) => {
+			qsa('table.topic-list .topic-list-item').forEach((row, i) => {
 				if (row.querySelector(`.${PREFIX}-excel-rownum`)) return;
 				const td = document.createElement('td');
 				td.className = `${PREFIX}-excel-rownum topic-list-data`;
@@ -3235,15 +3235,15 @@
 			if (document.body.classList.contains(`${PREFIX}-excel-horizon`)) return;
 			const on = !!script.advanced.excelMetaCol;
 			// 幂等：先拆回原状（把 link-bottom-line 放回标题 td，删掉临时 td/th）
-			$$$1(`td.${PREFIX}-excel-meta-cell`).forEach((td) => {
+			qsa(`td.${PREFIX}-excel-meta-cell`).forEach((td) => {
 				const lb = td.querySelector('.link-bottom-line');
 				const main = td.closest('.topic-list-item')?.querySelector('.main-link');
 				if (lb && main) main.appendChild(lb);
 				td.remove();
 			});
-			$$$1(`th.${PREFIX}-excel-meta-head`).forEach((th) => th.remove());
+			qsa(`th.${PREFIX}-excel-meta-head`).forEach((th) => th.remove());
 			if (!on) return;
-			const table = $('table.topic-list');
+			const table = qs('table.topic-list');
 			if (!table) return;
 			const headRow = table.querySelector('thead tr, .topic-list-header tr');
 			const mainTh =
@@ -3256,7 +3256,7 @@
 				th.textContent = '分类';
 				mainTh.after(th);
 			}
-			$$$1('table.topic-list .topic-list-item').forEach((row) => {
+			qsa('table.topic-list .topic-list-item').forEach((row) => {
 				const main = row.querySelector('td.main-link');
 				if (!main) return;
 				const lb = main.querySelector('.link-bottom-line');
@@ -3324,8 +3324,8 @@
 				if (same) return;
 				ordered.forEach((node) => row.appendChild(node));
 			};
-			$$$1('table.topic-list thead tr, table.topic-list .topic-list-header tr').forEach(reorderRow);
-			$$$1('table.topic-list .topic-list-item').forEach(reorderRow);
+			qsa('table.topic-list thead tr, table.topic-list .topic-list-header tr').forEach(reorderRow);
+			qsa('table.topic-list .topic-list-item').forEach(reorderRow);
 		}
 	};
 
@@ -3347,7 +3347,7 @@
 		 */
 		syncHorizonHeader(script) {
 			if (!document.body.classList.contains(`${PREFIX}-excel-horizon`)) return;
-			const table = $('table.topic-list');
+			const table = qs('table.topic-list');
 			if (!table) return;
 			const headRow = table.querySelector('thead tr, .topic-list-header tr');
 			if (!headRow) return;
@@ -3470,9 +3470,9 @@
 		},
 
 		clearHorizonHeader() {
-			$$$1(`table.topic-list colgroup.${PREFIX}-excel-cols`).forEach((el) => el.remove());
-			$$$1('table.topic-list th[data-ldmy-col]').forEach((th) => th.remove());
-			$$$1(`table.topic-list th .${PREFIX}-excel-th-label`).forEach((el) => el.remove());
+			qsa(`table.topic-list colgroup.${PREFIX}-excel-cols`).forEach((el) => el.remove());
+			qsa('table.topic-list th[data-ldmy-col]').forEach((th) => th.remove());
+			qsa(`table.topic-list th .${PREFIX}-excel-th-label`).forEach((el) => el.remove());
 		},
 
 		/** Horizon：按 HORIZON_COLS 重排单元格，隐藏创建者列 */
@@ -3481,7 +3481,7 @@
 			if (!document.body.classList.contains(`${PREFIX}-excel-horizon`)) return;
 			this.syncHorizonHeader(script);
 			const wanted = this.HORIZON_COLS.map((c) => c.cls);
-			$$$1('table.topic-list .topic-list-item').forEach((row) => {
+			qsa('table.topic-list .topic-list-item').forEach((row) => {
 				const pick = (cls) =>
 					Array.from(row.children).find((c) => c.classList?.contains(cls));
 				const ordered = wanted.map(pick).filter(Boolean);
@@ -3549,7 +3549,7 @@
 			this.clearHorizonHeader();
 			this.splitClassicMeta({ normal: { excelMode: false } });
 			this.reorderClassicMetaLeading({ normal: { excelMode: false }, advanced: {} });
-			$$$1(`.topic-list-item.${PREFIX}-excel-row-active, .fps-result.${PREFIX}-excel-row-active`).forEach((r) =>
+			qsa(`.topic-list-item.${PREFIX}-excel-row-active, .fps-result.${PREFIX}-excel-row-active`).forEach((r) =>
 				r.classList.remove(`${PREFIX}-excel-row-active`)
 			);
 			this.stopTitleGuard();

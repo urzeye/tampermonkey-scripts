@@ -1,5 +1,5 @@
 import { PREFIX, SCRIPT_NAME } from '../../shared/constants.js';
-import { $, $$ } from '../../shared/dom.js';
+import { qs, qsa } from '../../shared/dom.js';
 import { isTopicListPage, isTopicPage, isSearchPage, notify } from '../../shared/utils.js';
 
 /** @type excelLifecycle */
@@ -37,7 +37,7 @@ export const excelLifecycle = {
 		this.clearHorizonHeader();
 		this.splitClassicMeta({ normal: { excelMode: false } });
 		this.reorderClassicMetaLeading({ normal: { excelMode: false }, advanced: {} });
-		$$(`.topic-list-item.${PREFIX}-excel-row-active, .fps-result.${PREFIX}-excel-row-active`).forEach((r) =>
+		qsa(`.topic-list-item.${PREFIX}-excel-row-active, .fps-result.${PREFIX}-excel-row-active`).forEach((r) =>
 			r.classList.remove(`${PREFIX}-excel-row-active`)
 		);
 		this.stopTitleGuard();

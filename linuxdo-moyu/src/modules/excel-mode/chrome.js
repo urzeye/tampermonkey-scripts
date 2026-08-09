@@ -1,5 +1,5 @@
 import { PREFIX } from '../../shared/constants.js';
-import { $ } from '../../shared/dom.js';
+import { qs, qsa } from '../../shared/dom.js';
 import { isTopicPage, isSearchPage } from '../../shared/utils.js';
 import { EXCEL_FAVICON, getExcelAsset } from '../../assets/excel-themes.js';
 
@@ -25,7 +25,7 @@ export const excelChrome = {
 	},
 
 	currentUsername() {
-		const el = $('[data-user-card]');
+		const el = qs('[data-user-card]');
 		return el ? el.getAttribute('data-user-card') || '' : '';
 	},
 
@@ -33,10 +33,10 @@ export const excelChrome = {
 	getContextNav() {
 		// 全页搜索：公式栏显示「搜索 › 关键词」
 		if (isSearchPage()) {
-			const termInput = $('.search-query, .full-page-search, input[type="search"].search');
+			const termInput = qs('.search-query, .full-page-search, input[type="search"].search');
 			const term =
 				(termInput?.value || '').trim() ||
-				$('.search-page-heading .term, .result-count .term')?.textContent?.trim() ||
+				qs('.search-page-heading .term, .result-count .term')?.textContent?.trim() ||
 				'';
 			return {
 				catName: '搜索',
@@ -48,17 +48,17 @@ export const excelChrome = {
 		}
 
 		const catA =
-			$('a.badge-category, .badge-category__wrapper a, .topic-category a.badge-category__wrapper, .category-name a') ||
-			$('a[href*="/c/"]');
+			qs('a.badge-category, .badge-category__wrapper a, .topic-category a.badge-category__wrapper, .category-name a') ||
+			qs('a[href*="/c/"]');
 		let catName =
 			catA?.textContent?.trim() ||
-			$('.badge-category__name')?.textContent?.trim() ||
+			qs('.badge-category__name')?.textContent?.trim() ||
 			'';
 		let catHref = catA?.getAttribute?.('href') || '';
 		if (catHref && catHref.startsWith('/')) catHref = location.origin + catHref;
 
-		const titleA = $('a.fancy-title, .fancy-title a, h1 .fancy-title');
-		const titleEl = titleA || $('.fancy-title, h1[data-topic-id], .topic-title');
+		const titleA = qs('a.fancy-title, .fancy-title a, h1 .fancy-title');
+		const titleEl = titleA || qs('.fancy-title, h1[data-topic-id], .topic-title');
 		let topicTitle =
 			(titleA?.textContent || titleEl?.textContent || '')?.trim() || '';
 		let topicHref = titleA?.getAttribute?.('href') || '';
@@ -71,13 +71,13 @@ export const excelChrome = {
 		// 列表页：优先导航栏选中项 / 分类名
 		if (!isTopicPage()) {
 			const nav =
-				$('#navigation-bar a.active, .nav-pills a.active, .category-breadcrumb .badge-category__name') ||
+				qs('#navigation-bar a.active, .nav-pills a.active, .category-breadcrumb .badge-category__name') ||
 				null;
 			const navText = nav?.textContent?.trim();
 			if (navText) catName = catName || navText;
 			if (!topicTitle) {
 				topicTitle =
-					$('h1, .category-name')?.textContent?.trim() ||
+					qs('h1, .category-name')?.textContent?.trim() ||
 					document.title.replace(/\s*[-|].*$/, '').trim() ||
 					'最新话题';
 			}
@@ -119,7 +119,7 @@ export const excelChrome = {
 	},
 
 	ensureRoot(script) {
-		let root = $(`#${PREFIX}-excel-root`);
+		let root = qs(`#${PREFIX}-excel-root`);
 		if (!root) {
 			root = document.createElement('div');
 			root.id = `${PREFIX}-excel-root`;
@@ -158,10 +158,10 @@ export const excelChrome = {
 				if (fish) {
 					try {
 						script.openPanel?.() || script.togglePanel?.(true);
-						const fabBtn = $(`#${PREFIX}-fab-settings, #${PREFIX}-fab .${PREFIX}-fab-btn[data-action="settings"]`);
+						const fabBtn = qs(`#${PREFIX}-fab-settings, #${PREFIX}-fab .${PREFIX}-fab-btn[data-action="settings"]`);
 						fabBtn?.click();
-						$(`#${PREFIX}-fab`)?.classList.add('open');
-						const gear = $$(`#${PREFIX}-fab button, #${PREFIX}-fab .btn`).find((b) =>
+						qs(`#${PREFIX}-fab`)?.classList.add('open');
+						const gear = qsa(`#${PREFIX}-fab button, #${PREFIX}-fab .btn`).find((b) =>
 							/设置|setting/i.test(b.title || b.textContent || '')
 						);
 						gear?.click();
@@ -179,7 +179,7 @@ export const excelChrome = {
 					const searchRow = e.target.closest?.('.fps-result');
 					const row = listRow || searchRow;
 					if (!row) return;
-					$$(`.topic-list-item.${PREFIX}-excel-row-active, .fps-result.${PREFIX}-excel-row-active`).forEach((r) =>
+					qsa(`.topic-list-item.${PREFIX}-excel-row-active, .fps-result.${PREFIX}-excel-row-active`).forEach((r) =>
 						r.classList.remove(`${PREFIX}-excel-row-active`)
 					);
 					row.classList.add(`${PREFIX}-excel-row-active`);
@@ -226,7 +226,7 @@ export const excelChrome = {
 
 	setFavicon(on) {
 		if (on) {
-			let link = $(`#${PREFIX}-excel-favicon`);
+			let link = qs(`#${PREFIX}-excel-favicon`);
 			if (!link) {
 				link = document.createElement('link');
 				link.id = `${PREFIX}-excel-favicon`;
@@ -235,14 +235,14 @@ export const excelChrome = {
 				document.head.appendChild(link);
 			}
 			link.href = typeof EXCEL_FAVICON !== 'undefined' ? EXCEL_FAVICON : link.href;
-			$$('link[rel="icon"], link[rel="shortcut icon"]').forEach((el) => {
+			qsa('link[rel="icon"], link[rel="shortcut icon"]').forEach((el) => {
 				if (el.id !== `${PREFIX}-excel-favicon`) {
 					el.setAttribute('data-ldmy-icon-off', '1');
 					el.remove();
 				}
 			});
 		} else {
-			$(`#${PREFIX}-excel-favicon`)?.remove();
+			qs(`#${PREFIX}-excel-favicon`)?.remove();
 		}
 	},
 
@@ -276,9 +276,9 @@ export const excelChrome = {
 			};
 		}
 		const n =
-			$$('table.topic-list .topic-list-item:not(.ldmy-banned-post)').length ||
-			$$('.fps-result-entries .fps-result:not(.ldmy-kw-blocked)').length ||
-			$$('.topic-post:not(.ldmy-banned-post)').length;
+			qsa('table.topic-list .topic-list-item:not(.ldmy-banned-post)').length ||
+			qsa('.fps-result-entries .fps-result:not(.ldmy-kw-blocked)').length ||
+			qsa('.topic-post:not(.ldmy-banned-post)').length;
 		if (countEl) countEl.textContent = n ? `${n} 行` : '';
 		// A1 区：默认展示 板块 › 标题（可点击跳转）
 		if (fxCell) fxCell.textContent = 'A1';
@@ -309,7 +309,7 @@ export const excelChrome = {
 				'd-header',
 				'd-header-wrap',
 			];
-			$$('body > *').forEach((n) => {
+			qsa('body > *').forEach((n) => {
 				if (!n || n.nodeType !== 1) return;
 				if (n.id && skipId.has(n.id)) return;
 				if (skipClass.some((c) => n.classList && n.classList.contains(c))) return;

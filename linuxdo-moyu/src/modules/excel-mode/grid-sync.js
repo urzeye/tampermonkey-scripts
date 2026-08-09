@@ -1,16 +1,16 @@
 import { PREFIX } from '../../shared/constants.js';
-import { $, $$ } from '../../shared/dom.js';
+import { qs, qsa } from '../../shared/dom.js';
 
 /** @type excelGridSync */
 export const excelGridSync = {
 	clearRowNums() {
-		$$(`.${PREFIX}-excel-rownum`).forEach((el) => el.remove());
+		qsa(`.${PREFIX}-excel-rownum`).forEach((el) => el.remove());
 	},
 
 	applyRowNums(script) {
 		this.clearRowNums();
 		if (!script.normal.excelMode || !script.advanced.excelShowRowIndex) return;
-		const table = $('table.topic-list');
+		const table = qs('table.topic-list');
 		if (!table) return;
 		const headRow = table.querySelector('thead tr');
 		if (headRow && !headRow.querySelector(`.${PREFIX}-excel-rownum`)) {
@@ -20,7 +20,7 @@ export const excelGridSync = {
 			th.innerHTML = '<span class="sr-only">#</span>';
 			headRow.insertBefore(th, headRow.firstChild);
 		}
-		$$('table.topic-list .topic-list-item').forEach((row, i) => {
+		qsa('table.topic-list .topic-list-item').forEach((row, i) => {
 			if (row.querySelector(`.${PREFIX}-excel-rownum`)) return;
 			const td = document.createElement('td');
 			td.className = `${PREFIX}-excel-rownum topic-list-data`;
@@ -34,15 +34,15 @@ export const excelGridSync = {
 		if (document.body.classList.contains(`${PREFIX}-excel-horizon`)) return;
 		const on = !!script.advanced.excelMetaCol;
 		// 幂等：先拆回原状（把 link-bottom-line 放回标题 td，删掉临时 td/th）
-		$$(`td.${PREFIX}-excel-meta-cell`).forEach((td) => {
+		qsa(`td.${PREFIX}-excel-meta-cell`).forEach((td) => {
 			const lb = td.querySelector('.link-bottom-line');
 			const main = td.closest('.topic-list-item')?.querySelector('.main-link');
 			if (lb && main) main.appendChild(lb);
 			td.remove();
 		});
-		$$(`th.${PREFIX}-excel-meta-head`).forEach((th) => th.remove());
+		qsa(`th.${PREFIX}-excel-meta-head`).forEach((th) => th.remove());
 		if (!on) return;
-		const table = $('table.topic-list');
+		const table = qs('table.topic-list');
 		if (!table) return;
 		const headRow = table.querySelector('thead tr, .topic-list-header tr');
 		const mainTh =
@@ -55,7 +55,7 @@ export const excelGridSync = {
 			th.textContent = '分类';
 			mainTh.after(th);
 		}
-		$$('table.topic-list .topic-list-item').forEach((row) => {
+		qsa('table.topic-list .topic-list-item').forEach((row) => {
 			const main = row.querySelector('td.main-link');
 			if (!main) return;
 			const lb = main.querySelector('.link-bottom-line');
@@ -123,7 +123,7 @@ export const excelGridSync = {
 			if (same) return;
 			ordered.forEach((node) => row.appendChild(node));
 		};
-		$$('table.topic-list thead tr, table.topic-list .topic-list-header tr').forEach(reorderRow);
-		$$('table.topic-list .topic-list-item').forEach(reorderRow);
+		qsa('table.topic-list thead tr, table.topic-list .topic-list-header tr').forEach(reorderRow);
+		qsa('table.topic-list .topic-list-item').forEach(reorderRow);
 	}
 };

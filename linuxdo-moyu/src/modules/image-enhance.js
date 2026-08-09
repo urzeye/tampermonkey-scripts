@@ -1,6 +1,6 @@
 /** ImageEnhance */
 import { PREFIX } from '../shared/constants.js';
-import { $, $$ } from '../shared/dom.js';
+import { qs, qsa } from '../shared/dom.js';
 
 export const ImageEnhance = {
 	name: 'ImageEnhance',
@@ -32,7 +32,7 @@ export const ImageEnhance = {
 			this.open(script, img);
 		}, true);
 		document.addEventListener('keydown', (e) => {
-			const viewer = $(`.${PREFIX}-img-viewer`);
+			const viewer = qs(`.${PREFIX}-img-viewer`);
 			if (!viewer) return;
 			if (e.code === 'Escape') this.close();
 			if (e.code === 'ArrowLeft') this.show(this.index - 1);
@@ -41,7 +41,7 @@ export const ImageEnhance = {
 	},
 	open(script, img) {
 		const post = img.closest('.cooked') || document;
-		this.list = $$('.cooked img:not(.emoji)', post.closest('.topic-post') || post).map((i) => {
+		this.list = qsa('.cooked img:not(.emoji)', post.closest('.topic-post') || post).map((i) => {
 			const a = i.closest('a.lightbox');
 			return a?.href || i.currentSrc || i.src;
 		});
@@ -157,7 +157,7 @@ export const ImageEnhance = {
 		this.applyTransform();
 	},
 	close() {
-		$$(`.${PREFIX}-img-viewer`).forEach((el) => el.remove());
+		qsa(`.${PREFIX}-img-viewer`).forEach((el) => el.remove());
 		this._viewer = null;
 	},
 };

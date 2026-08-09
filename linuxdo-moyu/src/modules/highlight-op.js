@@ -1,5 +1,5 @@
 /** HighlightOP */
-import { $$ } from '../shared/dom.js';
+import { qsa } from '../shared/dom.js';
 import { getTopicOwnerUsername } from '../shared/utils.js';
 
 export const HighlightOP = {
@@ -13,7 +13,7 @@ export const HighlightOP = {
 		if (!script.normal.highlightOP && !script.normal.onlyOP) return;
 		const op = getTopicOwnerUsername();
 		if (!op) return;
-		$$('.topic-post').forEach((post) => {
+		qsa('.topic-post').forEach((post) => {
 			const u = post.querySelector('[data-user-card]')?.getAttribute('data-user-card');
 			if (u === op) {
 				post.classList.add('topic-owner', 'post--topic-owner');

@@ -1,6 +1,6 @@
 /** DOM 与节流工具 */
-export const $ = (sel, root = document) => root.querySelector(sel);
-export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+export const qs = (sel, root = document) => root.querySelector(sel);
+export const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 export function debounce(fn, wait = 120) {
 	let t;

@@ -1,6 +1,6 @@
 /** HideEmojiText */
 import { PREFIX } from '../shared/constants.js';
-import { $$ } from '../shared/dom.js';
+import { qsa } from '../shared/dom.js';
 
 export const HideEmojiText = {
 	name: 'HideEmojiText',
@@ -10,7 +10,7 @@ export const HideEmojiText = {
 	styleOrder: 100,
 	render(script) {
 		if (!script.normal.hideEmoji) return;
-		$$('.cooked img.emoji, img.emoji').forEach((img) => {
+		qsa('.cooked img.emoji, img.emoji').forEach((img) => {
 			if (img.dataset.ldmyEmoji) return;
 			img.dataset.ldmyEmoji = '1';
 			if (img.nextSibling && img.nextSibling.classList && img.nextSibling.classList.contains(`${PREFIX}-emoji-alt`))

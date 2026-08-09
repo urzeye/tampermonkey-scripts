@@ -1,6 +1,6 @@
 /** HideImagePlaceholder */
 import { PREFIX } from '../shared/constants.js';
-import { $, $$ } from '../shared/dom.js';
+import { qs, qsa } from '../shared/dom.js';
 
 export const HideImagePlaceholder = {
 	name: 'HideImagePlaceholder',
@@ -32,7 +32,7 @@ export const HideImagePlaceholder = {
 	setRevealed(ph, target, open) {
 		target.classList.toggle(`${PREFIX}-img-revealed`, open);
 		if (!target.matches?.('img')) {
-			$$('img:not(.emoji)', target).forEach((img) => {
+			qsa('img:not(.emoji)', target).forEach((img) => {
 				img.classList.toggle(`${PREFIX}-img-revealed`, open);
 			});
 		}
@@ -75,21 +75,21 @@ export const HideImagePlaceholder = {
 				? count
 				: target.matches?.('img')
 					? 1
-					: Math.max(1, $$('img:not(.emoji)', target).length || 1);
+					: Math.max(1, qsa('img:not(.emoji)', target).length || 1);
 		const ph = this.makePh(n, target);
 		target.insertAdjacentElement('beforebegin', ph);
 	},
 	render(script) {
 		if (!script.normal.hideImage) return;
-		$$('.cooked').forEach((cooked) => {
-			$$('.lightbox-wrapper', cooked).forEach((wrap) => {
+		qsa('.cooked').forEach((cooked) => {
+			qsa('.lightbox-wrapper', cooked).forEach((wrap) => {
 				this.attach(wrap);
 			});
-			$$('.image-wrapper', cooked).forEach((wrap) => {
+			qsa('.image-wrapper', cooked).forEach((wrap) => {
 				if (wrap.closest('.lightbox-wrapper')) return;
 				this.attach(wrap);
 			});
-			$$('img:not(.emoji)', cooked).forEach((img) => {
+			qsa('img:not(.emoji)', cooked).forEach((img) => {
 				if (img.closest('.lightbox-wrapper, .image-wrapper')) return;
 				// 跳过站外 onebox 图标等极小图可选；保持与 hide CSS 一致全部占位
 				this.attach(img, 1);

@@ -10,7 +10,7 @@ import {
 	DEFAULT_ADVANCED,
 	DEFAULT_SHORTCUTS,
 } from '../shared/constants.js';
-import { $, $$, debounce } from '../shared/dom.js';
+import { qs, qsa, debounce } from '../shared/dom.js';
 import {
 	storageGet,
 	storageSet,
@@ -362,7 +362,7 @@ export class LinuxDoMoyu {
 
 	// ---- UI ----
 	ensureFab() {
-		if ($(`#${PREFIX}-fab`)) return;
+		if (qs(`#${PREFIX}-fab`)) return;
 		const fab = document.createElement('div');
 		fab.id = `${PREFIX}-fab`;
 		fab.innerHTML = `
@@ -392,7 +392,7 @@ export class LinuxDoMoyu {
 			if (action === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
 			if (action === 'reply') this.openQuickReply();
 			if (action === 'floor') {
-				const bar = $(`.${PREFIX}-floor-bar`);
+				const bar = qs(`.${PREFIX}-floor-bar`);
 				if (!bar) return;
 				const willOpen = !bar.classList.contains('open');
 				bar.classList.toggle('open', willOpen);
@@ -407,7 +407,7 @@ export class LinuxDoMoyu {
 		document.body.appendChild(fab);
 
 		// floor bar
-		if (!$(`.${PREFIX}-floor-bar`)) {
+		if (!qs(`.${PREFIX}-floor-bar`)) {
 			const bar = document.createElement('div');
 			bar.className = `${PREFIX}-floor-bar`;
 			bar.innerHTML = `
@@ -418,9 +418,9 @@ export class LinuxDoMoyu {
 				const n = parseInt(bar.querySelector('input').value, 10);
 				if (!n) return;
 				const el =
-					$(`.topic-post[data-post-number="${n}"]`) ||
-					$(`#post_${n}`) ||
-					$(`a[href$="/${n}"]`);
+					qs(`.topic-post[data-post-number="${n}"]`) ||
+					qs(`#post_${n}`) ||
+					qs(`a[href$="/${n}"]`);
 				if (el) {
 					el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 					bar.classList.remove('open');
@@ -448,7 +448,7 @@ export class LinuxDoMoyu {
 		}
 
 		// only OP tip
-		if (!$(`#${PREFIX}-only-op-tip`)) {
+		if (!qs(`#${PREFIX}-only-op-tip`)) {
 			const tip = document.createElement('div');
 			tip.id = `${PREFIX}-only-op-tip`;
 			tip.innerHTML = `<span>只看楼主中</span><strong>点击关闭</strong>`;
@@ -464,7 +464,7 @@ export class LinuxDoMoyu {
 
 	openPanel() {
 		this.ensurePanel();
-		const overlay = $(`#${PREFIX}-overlay`);
+		const overlay = qs(`#${PREFIX}-overlay`);
 		overlay.classList.add('open');
 		this._panelOpen = true;
 		// 滑块会写内存做即时预览；关闭未保存时用快照还原
@@ -476,7 +476,7 @@ export class LinuxDoMoyu {
 	}
 
 	closePanel() {
-		const overlay = $(`#${PREFIX}-overlay`);
+		const overlay = qs(`#${PREFIX}-overlay`);
 		if (overlay) overlay.classList.remove('open');
 		this._panelOpen = false;
 		// 取消：还原滑块预览（未点保存的改动不保留）
@@ -487,11 +487,11 @@ export class LinuxDoMoyu {
 		}
 		this.applyBodyFlags();
 		// remove subpanels
-		$$(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
+		qsa(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
 	}
 
 	refreshPanelValues() {
-		$$(`#${PREFIX}-panel [data-key]`).forEach((el) => {
+		qsa(`#${PREFIX}-panel [data-key]`).forEach((el) => {
 			const key = el.getAttribute('data-key');
 			const type = el.getAttribute('data-type') || 'normal';
 			const source = type === 'advanced' ? this.advanced : this.normal;
@@ -568,7 +568,7 @@ export class LinuxDoMoyu {
 	}
 
 	ensurePanel() {
-		if ($(`#${PREFIX}-overlay`)) return;
+		if (qs(`#${PREFIX}-overlay`)) return;
 
 		const normalLeft = [
 			{ key: 'hideAvatar', label: '隐藏头像', tip: '快捷键 Q' },
@@ -864,7 +864,7 @@ export class LinuxDoMoyu {
 					}
 				}
 				if (act === 'import') {
-					$(`#${PREFIX}-import-file`).click();
+					qs(`#${PREFIX}-import-file`).click();
 				}
 				if (act === 'reset') {
 					if (confirm('确定恢复默认设置？（黑名单/关键字不会清空）')) {
@@ -925,7 +925,7 @@ export class LinuxDoMoyu {
 	}
 
 	readPanelToMemory() {
-		$$(`#${PREFIX}-panel [data-key]`).forEach((el) => {
+		qsa(`#${PREFIX}-panel [data-key]`).forEach((el) => {
 			const key = el.getAttribute('data-key');
 			const type = el.getAttribute('data-type') || 'normal';
 			const target = type === 'advanced' ? this.advanced : this.normal;
@@ -956,7 +956,7 @@ export class LinuxDoMoyu {
 	}
 
 	updateFabVisibility() {
-		const fab = $(`#${PREFIX}-fab`);
+		const fab = qs(`#${PREFIX}-fab`);
 		if (!fab) return;
 		const topBtn = fab.querySelector('[data-action="top"]');
 		const replyBtn = fab.querySelector('[data-action="reply"]');
@@ -977,12 +977,12 @@ export class LinuxDoMoyu {
 			'button.reply.create',
 		];
 		for (const sel of selectors) {
-			const btn = $(sel);
+			const btn = qs(sel);
 			if (btn && !btn.disabled && btn.offsetParent !== null) return btn;
 		}
 		// 兜底：有些按钮被 Excel CSS 藏了，仍可程序点击
 		for (const sel of selectors) {
-			const btn = $(sel);
+			const btn = qs(sel);
 			if (btn && !btn.disabled) return btn;
 		}
 		return null;
@@ -990,10 +990,10 @@ export class LinuxDoMoyu {
 
 	focusComposerInput(attempt = 0) {
 		const input =
-			$('#reply-control textarea.d-editor-input') ||
-			$('#reply-control .d-editor-input') ||
-			$('#reply-control textarea') ||
-			$('.d-editor-input');
+			qs('#reply-control textarea.d-editor-input') ||
+			qs('#reply-control .d-editor-input') ||
+			qs('#reply-control textarea') ||
+			qs('.d-editor-input');
 		if (input) {
 			try {
 				input.focus({ preventScroll: false });
@@ -1014,7 +1014,7 @@ export class LinuxDoMoyu {
 			notify('仅帖内页可快速回复');
 			return;
 		}
-		const composer = $('#reply-control');
+		const composer = qs('#reply-control');
 		const alreadyOpen =
 			composer &&
 			!composer.classList.contains('closed') &&
@@ -1022,7 +1022,7 @@ export class LinuxDoMoyu {
 				composer.classList.contains('edit-title') ||
 				composer.classList.contains('draft') ||
 				composer.classList.contains('private-message') ||
-				!!$('#reply-control .d-editor-input, #reply-control textarea'));
+				!!qs('#reply-control .d-editor-input, #reply-control textarea'));
 		if (alreadyOpen && this.focusComposerInput()) return;
 
 		const nativeBtn = this.findNativeReplyButton();
@@ -1039,9 +1039,9 @@ export class LinuxDoMoyu {
 	}
 
 	openBanPanel() {
-		const panel = $(`#${PREFIX}-panel`);
+		const panel = qs(`#${PREFIX}-panel`);
 		if (!panel) return;
-		$$(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
+		qsa(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
 		const sub = document.createElement('div');
 		sub.className = `${PREFIX}-subpanel`;
 		const renderList = () => {
@@ -1131,9 +1131,9 @@ export class LinuxDoMoyu {
 	}
 
 	openKeywordPanel() {
-		const panel = $(`#${PREFIX}-panel`);
+		const panel = qs(`#${PREFIX}-panel`);
 		if (!panel) return;
-		$$(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
+		qsa(`.${PREFIX}-subpanel`).forEach((el) => el.remove());
 		const sub = document.createElement('div');
 		sub.className = `${PREFIX}-subpanel`;
 		const render = () => {

@@ -1,6 +1,6 @@
 /** 存储、页面判断、通知、弹窗等工具 */
 import { PREFIX, SCRIPT_NAME } from './constants.js';
-import { $, $$ } from './dom.js';
+import { qs, qsa } from './dom.js';
 
 export function storageGet(key, fallback) {
 	try {
@@ -29,28 +29,28 @@ export function isTypingTarget(el) {
 }
 
 export function isTopicListPage() {
-	return !!$('.topic-list, .latest-topic-list, .category-list');
+	return !!qs('.topic-list, .latest-topic-list, .category-list');
 }
 
 export function isTopicPage() {
-	return !!$('.topic-post, #topic, .post-stream');
+	return !!qs('.topic-post, #topic, .post-stream');
 }
 
 export function isSearchPage() {
 	return (
 		document.body.classList.contains('search-page') ||
-		!!$('.search-container, .fps-result-entries, .full-page-search') ||
+		!!qs('.search-container, .fps-result-entries, .full-page-search') ||
 		/^\/search(?:\/|$|\?)/.test(location.pathname)
 	);
 }
 
 export function getTopicOwnerUsername() {
-	const op = $('.topic-post.topic-owner [data-user-card], .topic-post.post--topic-owner [data-user-card]');
+	const op = qs('.topic-post.topic-owner [data-user-card], .topic-post.post--topic-owner [data-user-card]');
 	return op ? op.getAttribute('data-user-card') : null;
 }
 
 export function notify(msg, ms = 1800) {
-	let box = $(`#${PREFIX}-toast-box`);
+	let box = qs(`#${PREFIX}-toast-box`);
 	if (!box) {
 		box = document.createElement('div');
 		box.id = `${PREFIX}-toast-box`;
@@ -119,7 +119,7 @@ export function markFgFor(bg) {
 /** 自定义输入对话框（替代原生 prompt/alert） */
 export function promptDialog({ title = '', fields = [], okText = '确定' } = {}) {
 	return new Promise((resolve) => {
-		$(`#${PREFIX}-dialog`)?.remove();
+		qs(`#${PREFIX}-dialog`)?.remove();
 		const dlg = document.createElement('div');
 		dlg.id = `${PREFIX}-dialog`;
 		dlg.innerHTML = `
