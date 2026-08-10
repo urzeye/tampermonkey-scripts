@@ -174,11 +174,11 @@ Excel 深色阅读路径。
 ```bash
 cd linuxdo-moyu
 npm install
-npm run build    # → dist/linuxdo-moyu.user.js，并同步根目录 linuxdo-moyu.user.js
+npm run build    # → linuxdo-moyu.user.js，并同步根目录 linuxdo-moyu.user.js
 npm run watch    # 开发监视
 ```
 
-- **安装 / Greasy Fork**：`dist/linuxdo-moyu.user.js`（或同步后的根目录同名文件）
+- **安装 / Greasy Fork**：`linuxdo-moyu.user.js`（或同步后的根目录同名文件）
 - **源码**：`src/` 为唯一开发源；改完请 `npm run build`
 - 重构说明与任务：[docs/refactor/](./docs/refactor/)
 - 插件口子（预留）：[docs/refactor/PLUGIN_API.md](./docs/refactor/PLUGIN_API.md)
@@ -206,3 +206,4 @@ npm run watch    # 开发监视
 | [LINUX DO](https://linux.do) | 新一代的技术社区，连接每一位探索者 |
 
 > 本脚本为社区爱好者作品，与 LINUX DO 官方无隶属关系。请遵守社区规范，理性摸鱼。
+
